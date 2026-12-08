@@ -1,175 +1,113 @@
-# Privacy Policy — Until
+# Privacy Policy for Until
 
-**Effective date:** October 11, 2026
+**Effective Date:** December 8, 2026  
+**App Name:** Until (`com.aistudio.until.kxmpzq`)  
+**Website:** https://sanjay110995.github.io/Until/  
+**Contact:** sanjusanjusanjay10@gmail.com  
 
-## 1. Introduction
+Until ("we," "our," or "us") is built on a privacy-first, local-first philosophy. This Privacy Policy explains what information Until accesses, how it is stored and processed, when optional cloud services are used, and how you can control or delete your data.
 
-Until ("the App") is a personal date and moment reminder application developed by Sanjay. The App helps users remember important dates, create personal moments, manage reminders, and keep track of meaningful events.
+---
 
-This Privacy Policy explains what information the App handles, how that information is used and stored, and what choices you have regarding your information.
+## 1. Summary of Our Privacy Practices
 
-- **Developer:** Sanjay
-- **Contact email:** [sanjusanjusanjay10@gmail.com](mailto:sanjusanjusanjay10@gmail.com)
+- **Local-First by Default:** You can use Until's core features (moments, countdowns, reminders, entities, circles, widgets, and local JSON backups) without creating an account. All data stays on your device unless you choose to enable Cloud Sync.
+- **No Ads & No Data Selling:** Until does not show third-party advertisements, does not include advertising SDKs, and never sells or rents your personal data.
+- **User-Controlled Cloud Sync & Photo Vault:** Optional cross-device sync uses Google Firebase (Authentication & Cloud Firestore) and your own private, hidden Google Drive `appDataFolder`.
 
-## 2. Information You Enter
+---
 
-Depending on the features you use, the App may process the following information that you provide:
+## 2. Information We Process
 
-- **Moment information:** Titles, descriptions, occasion types, dates, times, recurrence settings, and other details about birthdays, anniversaries, trips, appointments, and personal events.
-- **Entity information:** Names and other details you associate with people, places, or things.
-- **Notes:** Personal notes or descriptions you add to moments.
-- **Photos:** Images you choose to attach to moments, if photo functionality is available.
-- **Reminder settings:** Your selected reminder dates, times, and preferences.
-- **App preferences:** Settings such as theme preferences and other options available in the App.
-- **Notification information:** Reminder or notification history, if this feature is available in your version of the App.
+### A. Data You Create Locally on Your Device
+When you use Until, the following information is stored locally in an on-device SQLite database and app preferences:
+- **Moments & Countdowns:** Event titles, target dates and times, occasion categories (such as birthdays, anniversaries, trips, renewals, medications, or custom events), recurrence rules, reminder schedules, notes, and notification history.
+- **Entities & Circles:** People, places, things, group/circle names, and relationships you organize.
+- **Photos & Cover Images:** Images you select via the Android Photo Picker or share into Until are saved in Until's private app storage.
+- **Medication & Wellness Reminders (Optional):** If you choose to track medication schedules or mark doses as taken, those entries are stored locally on your device (and synced only to your private cloud account if you enable Cloud Sync). We never share or use health or medication entries for advertising, profiling, or third-party analytics.
 
-Please avoid entering sensitive personal information unless it is necessary for your own use of the App.
+### B. Google Account & Cloud Sync (Optional — Until Pro)
+If you choose to sign in with Google and enable Cloud Sync:
+- **Account Information:** We receive your Google Account **user ID (Firebase UID)**, **email address**, **display name**, and **profile photo URL** via Android Credential Manager and Firebase Authentication to authenticate your session.
+- **Cloud Firestore Data:** Your moments, entities, circles, deletion tombstones, notification history, and app preferences are synced to Google Cloud Firestore under a user-isolated path (`/users/{your-uid}/...`). Strict server-side security rules ensure that only your authenticated account can read or write your records.
 
-## 3. How Your Information Is Stored and Used
+### C. Google Drive Photo Backup (Optional — Until Pro)
+If you grant Google Drive permission in Until:
+- **Scope Used:** Until requests only the non-sensitive, app-private **`https://www.googleapis.com/auth/drive.appdata`** scope.
+- **What It Accesses:** Until uploads, downloads, and deletes only your Until moment and entity photos inside your hidden, app-specific Google Drive `appDataFolder`. **Until cannot view, access, modify, or delete any other files or folders in your Google Drive.**
+- **Google API Services User Data Policy (Limited Use):** Until's use and transfer to any other app of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
-Until is designed to support offline-first use. Information you enter is intended to be stored locally on your device using the App's local database.
+### D. Subscriptions & In-App Purchases
+Until Pro subscriptions (Monthly and Annual plans) are processed exclusively through **Google Play Billing**.
+- We do **not** collect or store your payment card details or billing address.
+- We receive only purchase tokens, subscription product/plan IDs, and entitlement status (active, grace period, auto-renewing, or expiration timestamp) from Google Play to unlock and verify your Until Pro features.
 
-Your information may be used to:
+### E. Crash Diagnostics
+Release versions of Until use **Firebase Crashlytics** to collect crash logs, stack traces, device model, Android OS version, and app version. This diagnostic data is used strictly to identify and fix stability issues and is not linked to your personal moment content or notes.
 
-- Display your saved moments and associated details.
-- Calculate countdowns and elapsed time.
-- Identify upcoming dates and recurring occasions.
-- Schedule reminders and notifications.
-- Display information you have saved.
-- Support app functionality, preferences, and troubleshooting.
+---
 
-The App is not intended to require an online account or cloud synchronisation for its core local features. However, actual data handling depends on the features and software components included in the version you use.
+## 3. Device Permissions and Why We Request Them
 
-Locally stored information may be included in device backups or otherwise handled by your operating system, depending on your device settings. Local storage does not, by itself, guarantee encryption or prevent access by someone who can access your unlocked device.
+All sensitive permissions are optional and requested only when you use the related feature:
 
-## 4. Photos and Media
+- **Contacts (`READ_CONTACTS`):** Used locally on your device only when you choose to import birthdays or anniversaries from your contacts. Your raw address book is never uploaded to our servers; only the specific events you select to import are saved as moments (and synced only if you enable Cloud Sync).
+- **Camera (`CAMERA`):** Used strictly on-device to scan Until QR codes (`until://moment`) so you can import shared countdown cards. No photos or videos from the QR scanner are recorded, saved, or uploaded.
+- **Photos & Media (Android Photo Picker):** Until uses the system Android Photo Picker and does not request broad storage permissions. Until only receives access to the specific images you explicitly choose.
+- **Notifications, Exact Alarms & Boot Completed (`POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `VIBRATE`):** Used to deliver timely countdown, birthday, renewal, and medication alerts and restore scheduled reminders after a device restart or timezone change.
+- **Display Over Other Apps (`SYSTEM_ALERT_WINDOW`):** Optional permission used solely to display high-priority Medication Reminder popups over other apps when enabled by you.
+- **Biometric / Device Lock (`USE_BIOMETRIC`):** Optional App Lock handled completely by Android's built-in BiometricPrompt and device security framework. Until never receives, reads, or stores your fingerprint, face data, or PIN.
+- **Internet (`INTERNET`):** Used for optional Google Sign-In, Firestore Cloud Sync, Google Drive AppData photo backup, Google Play Billing, and Crashlytics crash reports.
 
-If the App allows you to attach photos to moments, you can select the images you want to use.
+---
 
-The App should access only the photos or media you choose through the relevant Android photo-selection functionality, subject to the implementation and permissions of your installed version.
+## 4. Sharing & Third-Party Service Providers
 
-Selected photos may be stored locally or referenced by the App to display them alongside your moments. Their availability may depend on the device, storage location, and permissions.
+We do not sell, trade, or rent your personal information. Data is processed only by the following infrastructure providers strictly to deliver app functionality:
 
-You can remove photos from moments where the App provides that functionality. Removing a photo from the App may not delete other copies saved elsewhere on your device or in a backup.
+- **Google Firebase (Authentication, Cloud Firestore, Crashlytics):** Authentication, encrypted cross-device sync, and crash diagnostics. ([Google Privacy Policy](https://policies.google.com/privacy))
+- **Google Drive API (`drive.appdata`):** Private photo backup stored in your own Google Drive account.
+- **Google Play Billing:** Subscription processing and renewal management.
 
-## 5. Reminders and Notifications
+When you use **Share Studio** to export an image, GIF, video, or QR card, or when you export a local JSON backup, the exported file is shared only with the apps or destinations you explicitly choose via Android's system share sheet.
 
-The App may schedule local notifications to remind you about upcoming dates and events.
+---
 
-To provide reminders, the App may process the dates, times, recurrence settings, and notification preferences you configure.
+## 5. Data Security
 
-Notifications may appear on your device's lock screen or notification panel, depending on your Android settings. If a reminder contains personal information, someone who can see your notifications may also see that information.
+- All network communication with Firebase, Google Drive, and Google Play uses **HTTPS / TLS encryption in transit**.
+- Cloud Firestore enforces **per-user authentication and strict schema validation rules** so no other user can read or modify your data.
+- On-device data resides in Android's private application sandbox and can be further protected with optional Biometric App Lock.
 
-You can manage notification permissions and visibility through your device settings. Disabling notifications may prevent some reminders from appearing.
+---
 
-## 6. Sharing Information
+## 6. Data Retention, Control & Deletion
 
-If the App provides sharing functionality, you may choose to share moment details or generated share cards through Android's sharing interface or another application.
+You remain in full control of your data at all times:
 
-You control whether to initiate sharing and which available destination to use. Information shared through another application may be processed by that application's provider under its own privacy policy.
+- **Export Local Backup:** Export a copy of your moments, entities, and circles anytime from **Settings → Backup & Restore**.
+- **Delete All In-App & Cloud Data:** Open **Settings → Clear All Data** to delete your local database, saved photos, synced Firestore records, and synced Drive AppData photos.
+- **Revoke Google Drive Access:** Disconnect Until's Drive AppData access anytime from your Google Account at [https://myaccount.google.com/permissions](https://myaccount.google.com/permissions), or delete hidden app data in Google Drive Settings → *Manage Apps*.
+- **Manage or Cancel Subscriptions:** Cancel or manage Until Pro anytime in **Google Play → Payments & subscriptions → Subscriptions**.
+- **Account & Complete Data Deletion Request:** To request complete deletion of your Firebase Authentication account and any remaining cloud records associated with your account, email **sanjusanjusanjay10@gmail.com** from your registered Google email address with the subject **"Until Account Deletion Request"**. Requests are processed within 30 days.
 
-Review the content before sharing it. Unless you intentionally include them, private notes, photos, and other personal details should not be included in a share card.
+---
 
-Once you share information outside the App, the receiving person or service may retain, copy, or further share it.
+## 7. Children's Privacy
 
-## 7. Diagnostics and Bug Reports
+Until is not directed to children under the age of 13 (or the minimum digital consent age in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided personal data through Cloud Sync, please contact us so we can delete it promptly.
 
-If diagnostic or bug-report functionality is available, you may be able to generate and review diagnostic information to help investigate technical issues.
+---
 
-Diagnostic information may include technical details such as app version, device or operating-system information, and error details, depending on the diagnostic feature.
+## 8. Changes to This Privacy Policy
 
-Diagnostic information should be shared only when you choose to submit or export it. Review the information before sharing and remove personal details that you do not want to disclose.
+We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will be posted on this page with an updated **Effective Date**.
 
-Do not assume that diagnostic information is automatically anonymous. Its contents depend on the implementation and the information included in a report.
+---
 
-## 8. Information Sharing and Third Parties
+## 9. Contact Us
 
-The App is intended to keep your personal moments on your device for its core offline functionality.
+If you have any questions about this Privacy Policy or your data, contact us at:
 
-The developer does not intend to sell your personal moment information to third parties.
-
-Information may be shared when you explicitly use a sharing feature, when you choose to send a diagnostic report, or when processing is performed by operating-system functionality that you use.
-
-The actual handling of information also depends on any third-party libraries, software development kits, or services included in the installed version of the App. If the App introduces analytics, advertising, cloud storage, crash-reporting services, or other third-party processing, this Privacy Policy should be updated to explain the relevant information handling.
-
-## 9. Analytics and Advertising
-
-The App is intended to focus on personal date management and reminders.
-
-This section does not guarantee that the published build contains no analytics, advertising, or crash-reporting components. The developer must verify the actual application code, dependencies, and software development kits before making that claim.
-
-If analytics or advertising services are introduced, this Privacy Policy and the App's Google Play Data safety information will be updated as applicable to describe the information collected and how it is used or shared.
-
-## 10. Permissions
-
-Depending on the features you use and the version installed, the App may request permissions or use Android system functionality for purposes such as:
-
-- **Notifications:** To deliver reminders about your saved moments.
-- **Photos and media:** To let you select photos to attach to moments, if supported.
-- **Other permissions:** To support additional features only when they are implemented and relevant.
-
-The App should request permissions when needed for the corresponding functionality. You can review or revoke permissions through your Android device settings. Revoking a permission may affect the related feature.
-
-Contacts and calendar access are not necessary for the core functionality described in this policy unless a future version explicitly introduces those integrations. If such integrations are added, this policy should be updated before or when the relevant functionality is released.
-
-## 11. Data Retention and Deletion
-
-Information stored locally in the App is generally intended to remain on your device until you delete it, clear the App's data, or uninstall the App, subject to Android's storage and backup behaviour.
-
-You can delete individual moments or other information using the deletion options available in the App.
-
-Deleting information from the App may not remove copies that you previously exported, shared with other applications, saved elsewhere on your device, or included in device backups.
-
-If the App supports relationships between entities and moments, deleting an entity may not necessarily delete associated moments. The result depends on the App's implemented deletion behaviour.
-
-If a future version introduces user accounts or server-side storage, the App will provide appropriate information about retention and any applicable account or data-deletion process.
-
-## 12. Data Security
-
-The developer aims to handle information responsibly and avoid unnecessary collection or sharing.
-
-Information stored on your device may benefit from Android's security features and your device's access controls. However, no method of electronic storage or transmission can be guaranteed to be completely secure.
-
-Do not assume that all information is encrypted or protected by an additional app lock unless those protections are specifically implemented in the version you use.
-
-You can help protect your information by securing your device with a screen lock, keeping Android and the App updated, and avoiding sharing private information unintentionally.
-
-## 13. Children's Privacy
-
-Until is a general-purpose personal date and moment application and is not specifically designed to collect personal information from children.
-
-The App should not be used to submit another person's sensitive information without an appropriate reason or authority.
-
-If you believe that personal information has been handled inappropriately, please contact the developer using the email address below.
-
-## 14. Your Choices and Rights
-
-You can manage the information you enter through the features available in the App.
-
-Depending on the functionality provided, you may be able to:
-
-- View and edit saved moments.
-- Delete moments and associated details.
-- Change reminder preferences.
-- Manage notification and other device permissions.
-- Choose whether to share information externally.
-- Remove information by clearing the App's data or uninstalling the App, subject to backups and copies stored elsewhere.
-
-Depending on applicable law, you may also have rights to request access to, correction of, or deletion of personal information that the developer holds.
-
-To submit a privacy-related request, contact the developer using the details in Section 16.
-
-## 15. Changes to This Privacy Policy
-
-This Privacy Policy may be updated when the App's features, data practices, or applicable requirements change.
-
-When an update is made, the effective date at the beginning of this document will be revised. Significant changes may also be communicated through the App or another appropriate channel.
-
-You should review this page periodically to understand the current privacy practices.
-
-## 16. Contact Us
-
-If you have questions, concerns, or requests regarding this Privacy Policy or the privacy practices of Until, please contact:
-
-- **Developer Name:** Sanjay
-- **Email:** [sanjusanjusanjay10@gmail.com](mailto:sanjusanjusanjay10@gmail.com)
+- **Email:** sanjusanjusanjay10@gmail.com
+- **Privacy Policy URL:** https://sanjay110995.github.io/Until/
